@@ -31,7 +31,9 @@ jobs:
 
       - name: Install
         # Hosted CI uses CPU inference; avoid the unavailable optional CUDA archive.
-        run: pnpm install --frozen-lockfile --config.onnxruntime-node-install-cuda=skip
+        env:
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+        run: pnpm install --frozen-lockfile
 
       # 1. Typecheck.
       - name: Typecheck
